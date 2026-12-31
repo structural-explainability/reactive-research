@@ -3,14 +3,14 @@
   "command": "extract",
   "declarations": [],
   "diagnostics": [],
-  "extractor_version": "0.2.1.dev0+gcd3525b2f.d20261006",
+  "extractor_version": "0.4.1.dev1+gd7c2aaa7e.d20261231",
   "format": "reactive-research-declarations",
   "format_version": 1,
-  "path": "C:\\Users\\edaci\\Documents\\structural-explainability\\reactive-research",
+  "path": "C:\\Repos\\se\\se-rr\\reactive-research",
   "repository": {
     "name": "reactive-research",
     "organization": "structural-explainability",
-    "revision": "cd3525b2ff1853d637f39335fdeb3ff69de08a91"
+    "revision": "d7c2aaa7ebd8003917ecaac92541f028c1280b7f"
   },
   "valid": true
 }

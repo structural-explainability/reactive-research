@@ -1,17 +1,25 @@
 # ============================================================
-# .editorconfig (ALL-REPOS)
+# SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+# SOURCE: https://github.com/pup-pack/templates
 # ============================================================
-# Updated: 2026-09-25
+# .editorconfig (ALL-REPOS)
+# REQ: To keep local changes, add CUSTOM to the line above.
+#      pup-up will then skip updates to this file.
+# ============================================================
+# Updated: 2026-12-31
 #
-# REQ: All professional GitHub project repositories MUST include .editorconfig.
+# REQ: All professional GitHub project repositories SHOULD include .editorconfig.
 # WHY: Establish a cross-editor baseline so diffs stay clean and formatting
-# is consistent across editors and IDEs.
-# ALT: Repository may omit .editorconfig ONLY if formatting is enforced
-# equivalently by CI and formatter tooling.
-# CUSTOM: Adjust indent_size defaults only if organizational standards change;
-# keep stable across projects.
-# EditorConfig: https://editorconfig.org
+#      is consistent across editors and IDEs.
+# ALT: Repositories may omit this file when equivalent formatting standards
+#      are enforced through other established tools.
+# OBS: .editorconfig guides editors; .gitattributes guides Git. Keep both.
+# CUSTOM: Adjust shared formatting conventions only when project or
+#         organizational standards require different settings.
+# SEE: https://editorconfig.org/
+# ============================================================
 
+# WHY: Keep this project's formatting rules independent of parent directories.
 root = true
 
 
@@ -47,6 +55,11 @@ indent_style = space
 
 [LICENSE]
 # WHY: License text should remain plain, stable, and editor-neutral.
+indent_size = 2
+indent_style = space
+
+[NOTICE]
+# WHY: NOTICE text should remain plain, stable, and editor-neutral.
 indent_size = 2
 indent_style = space
 
@@ -123,7 +136,8 @@ indent_style = space
 # === Programming languages and scripts ===
 
 [*.{bat,cmd}]
-# WHY: Windows batch and command scripts use a simple 2-space shared baseline.
+# WHY: Windows batch scripts use CRLF line endings.
+end_of_line = crlf
 indent_size = 2
 indent_style = space
 

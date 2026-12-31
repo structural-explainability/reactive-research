@@ -9,6 +9,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Streamlined CHANGELOG.md.
+
 ---
 
 ## [0.4.0] - 2026-11-08
@@ -94,29 +98,40 @@ Follow these steps exactly when creating a new release.
 1.2. `CITATION.cff` - update `version` and `date-released`
 1.3. `pyproject.toml` - update build system `fallback-version`
 
-### Task 2. Validate
+### Task 2. Set Up & Validate
 
-Run from the repository root in PowerShell.
+NOTE: These commands will update key project support
+files to those maintained by the PUP pack projects
+and get the project situated for pushing or releasing.
+Informational and suppressed security findings are fine.
+To run steps one at a time,
+see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-```powershell
-# Update Python and run repository checks.
-.\sit.ps1
+```shell
+# Optional - helps with frequent uvx calls.
+$env:GITHUB_TOKEN = gh auth token
 
-# Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
+# Update supporting files.
+uvx pup-up@latest --write
 
-# Audit the resulting GitHub configuration for security findings.
-uvx zizmor@latest .github/
-# One informational is fine:
-# action functionality is already included by the runner
-#  --> .github\workflows\release-pypi.yml
+# Get project situated for pushing.
+uvx pup-sit@latest
 
-# Validate citation metadata.
-uvx cffconvert --validate
+# Test the CUSTOM built package.
+uvx --from (Get-Item dist/*.whl).FullName reactive-research --version
+```
 
-# Format Markdown.
-npx markdownlint-cli2 --fix
+If `pup-sit` stops, fix the problem it shows and run it again.
+Optional: Check the docs (CTRL+C to quit).
 
+```shell
+uv run python -m zensical serve
+```
+
+Then run the checks for this project.
+If they change any files, run `uvx pup-sit@latest` again.
+
+```shell
 # Verify CLI identity.
 uv run reactive-research --help
 uv run reactive-research --version
@@ -137,7 +152,7 @@ uv run reactive-research generate --root .. --output docs/en/output
 # Inspect the generated content.
 ```
 
-### Task 4. Commit, push, tag
+### Task 3. Commit, push, tag
 
 ```shell
 git add -A
@@ -145,14 +160,35 @@ git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```
 
-Verify actions run on GitHub. After success:
+Verify actions run on GitHub. After success
+the following commands are the equivalent of:
 
 ```shell
-git tag vX.Y.Z -m "X.Y.Z"
-git push origin vX.Y.Z
+# git tag vX.Y.Z -m "X.Y.Z"
+# git push origin vX.Y.Z
 ```
 
-## Only As Needed (delete a tag)
+```shell
+uvx pup-check@latest
+if ($LASTEXITCODE -ne 0) { throw "Repository validation failed" }
+
+$version = uv run --no-sync python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['tool']['hatch']['version']['fallback-version'])"
+if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Cannot read project version" }
+
+$tag = "v$version"
+
+git tag -a $tag -m $version
+if ($LASTEXITCODE -ne 0) { throw "Tag creation failed" }
+
+git push origin $tag
+```
+
+## Delete an Incorrect Tag (Only As Needed)
+
+Use only to correct an erroneous tag, not to retry a failed workflow.
+Do not reuse versions already published to PyPI or archived by Zenodo.
+Do not delete a tag after its version is on PyPI.
+Release a new version instead.
 
 ```shell
 git tag -d vX.Y.Z
